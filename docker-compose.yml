@@ -1,0 +1,14 @@
+services:
+  agenda:
+    build: ./src/Agenda.Api
+    ports:
+      - "8080:8080"
+    environment:
+      # Em produção, troque a chave e a senha (ou passe por secrets).
+      Jwt__Chave: "troque-esta-chave-por-uma-com-pelo-menos-32-caracteres"
+      Admin__Senha: "admin123"
+    volumes:
+      - agenda-dados:/data
+
+volumes:
+  agenda-dados:
