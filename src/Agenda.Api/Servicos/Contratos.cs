@@ -8,7 +8,7 @@ public sealed record ProfissionalResponse(int Id, string Nome, string Especialid
 
 public sealed record HorariosResponse(DateOnly Data, int ProfissionalId, int ServicoId, IReadOnlyList<string> Horarios);
 
-/// <param name="Inicio">Data e hora local, ex.: 2026-12-15T10:00:00</param>
+/// <summary>Pedido de agendamento. <c>Inicio</c> é data e hora local, ex.: 2026-12-15T10:00:00.</summary>
 public sealed record NovoAgendamentoRequest(
     int ProfissionalId,
     int ServicoId,
