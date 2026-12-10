@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar horário</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="conteudo">
+      <h1>Agendar horário</h1>
+      <p>Escolha o serviço, o profissional e o melhor horário.</p>
+      <a href="admin.html">Área do estabelecimento</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="cartao" aria-labelledby="t-servico">
+      <h2 id="t-servico"><span class="passo">1</span>Serviço</h2>
+      <div id="servicos" class="grade" role="group" aria-label="Serviços"></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-profissional">
+      <h2 id="t-profissional"><span class="passo">2</span>Profissional</h2>
+      <div id="profissionais" class="grade" role="group" aria-label="Profissionais"></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-horario">
+      <h2 id="t-horario"><span class="passo">3</span>Data e horário</h2>
+      <div class="linha">
+        <div>
+          <label for="data">Data</label>
+          <input type="date" id="data">
+        </div>
+      </div>
+      <p id="dia-extenso" class="vazio"></p>
+      <div id="horarios" class="horarios" role="group" aria-label="Horários livres" aria-live="polite"></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-dados">
+      <h2 id="t-dados"><span class="passo">4</span>Seus dados</h2>
+      <form id="form-agendamento" class="linha" novalidate>
+        <div>
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" autocomplete="name" required minlength="3" maxlength="100">
+        </div>
+        <div>
+          <label for="telefone">Celular com DDD</label>
+          <input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(14) 99999-9999" required>
+        </div>
+        <button class="botao" id="confirmar" type="submit" disabled>Confirmar agendamento</button>
+      </form>
+      <div id="resumo" class="vazio">Selecione serviço, profissional e horário.</div>
+      <div id="mensagem" role="status"></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-cancelar">
+      <h2 id="t-cancelar">Já agendou? Consulte ou cancele</h2>
+      <form id="form-consulta" class="linha">
+        <div>
+          <label for="codigo">Código</label>
+          <input id="codigo" maxlength="6" autocomplete="off" style="text-transform: uppercase" required>
+        </div>
+        <div>
+          <label for="telefone-consulta">Celular usado no agendamento</label>
+          <input id="telefone-consulta" type="tel" required>
+        </div>
+        <button class="botao secundario" type="submit">Consultar</button>
+      </form>
+      <div id="resultado-consulta"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/agendar.js"></script>
+</body>
+</html>

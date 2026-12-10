@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do estabelecimento</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="conteudo">
+      <h1>Painel do estabelecimento</h1>
+      <p>Agenda do dia, cancelamentos e atendimentos concluídos.</p>
+      <a href="index.html">Página de agendamento</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="tela-login" class="cartao" aria-labelledby="t-login">
+      <h2 id="t-login">Entrar</h2>
+      <form id="form-login" class="linha">
+        <div>
+          <label for="login">Usuário</label>
+          <input id="login" autocomplete="username" required>
+        </div>
+        <div>
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="botao" type="submit">Entrar</button>
+      </form>
+      <p class="vazio">Ambiente de demonstração: usuário <code>admin</code>, senha <code>admin123</code>.</p>
+      <div id="erro-login" role="alert"></div>
+    </section>
+
+    <div id="tela-painel" hidden>
+      <section class="cartao">
+        <div class="linha">
+          <div>
+            <label for="data">Data</label>
+            <input type="date" id="data">
+          </div>
+          <div>
+            <label for="filtro-profissional">Profissional</label>
+            <select id="filtro-profissional"><option value="">Todos</option></select>
+          </div>
+          <button class="botao secundario" id="sair" type="button">Sair</button>
+        </div>
+      </section>
+
+      <section class="indicadores" id="indicadores" aria-live="polite"></section>
+
+      <section class="cartao" style="margin-top:20px" aria-labelledby="t-agenda">
+        <h2 id="t-agenda">Agenda</h2>
+        <div id="mensagem" role="status"></div>
+        <div class="tabela-rolagem">
+          <table>
+            <thead>
+              <tr>
+                <th>Horário</th><th>Cliente</th><th>Telefone</th><th>Serviço</th><th>Profissional</th>
+                <th class="num">Valor</th><th>Status</th><th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="linhas"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
